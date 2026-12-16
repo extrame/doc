@@ -28,14 +28,11 @@ func main() {
 		os.Exit(2)
 	}
 
-	document, err := doc.Open(flag.Arg(0), *charset)
+	markdown, err := convert(flag.Arg(0), *charset)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "doc2md: %v\n", err)
 		os.Exit(1)
 	}
-	defer document.Close()
-
-	markdown := toMarkdown(document.String())
 	if *output == "" {
 		if _, err := os.Stdout.WriteString(markdown); err != nil {
 			fmt.Fprintf(os.Stderr, "doc2md: %v\n", err)
@@ -47,6 +44,16 @@ func main() {
 		fmt.Fprintf(os.Stderr, "doc2md: %v\n", err)
 		os.Exit(1)
 	}
+}
+
+// convert reads the document at path and returns it as Markdown.
+func convert(path, charset string) (string, error) {
+	document, err := doc.Open(path, charset)
+	if err != nil {
+		return "", err
+	}
+	defer document.Close()
+	return toMarkdown(document.String()), nil
 }
 
 // toMarkdown turns the text of a document into Markdown. A line holding a tab is

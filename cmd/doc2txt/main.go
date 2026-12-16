@@ -22,15 +22,23 @@ func main() {
 		os.Exit(2)
 	}
 
-	document, err := doc.Open(flag.Arg(0), *charset)
+	text, err := convert(flag.Arg(0), *charset)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "doc2txt: %v\n", err)
 		os.Exit(1)
 	}
-	defer document.Close()
-
-	if _, err := os.Stdout.WriteString(document.String()); err != nil {
+	if _, err := os.Stdout.WriteString(text); err != nil {
 		fmt.Fprintf(os.Stderr, "doc2txt: %v\n", err)
 		os.Exit(1)
 	}
+}
+
+// convert reads the text of the document at path.
+func convert(path, charset string) (string, error) {
+	document, err := doc.Open(path, charset)
+	if err != nil {
+		return "", err
+	}
+	defer document.Close()
+	return document.String(), nil
 }
