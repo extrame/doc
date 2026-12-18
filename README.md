@@ -1,5 +1,7 @@
 # doc
 
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20me-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/extrame)
+
 Read the text of Word 97-2003 binary documents (`.doc`) in pure Go.
 
 A `.doc` file is an OLE2 compound file whose `WordDocument` stream carries a
